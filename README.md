@@ -14,9 +14,10 @@ Ein Routinen-Begleiter im Schnabeltier-Stil: Ei ausbrüten, Tier wählen und ben
 |---|---|
 | `index.html` | Die ganze App (HTML, CSS, JavaScript in einer Datei) |
 | `manifest.webmanifest` | Name, Farben und Icons für „Zum Home-Bildschirm“ |
-| `sw.js` | Service Worker: App startet auch offline |
+| `sw.js` | Service Worker: App startet auch offline, zeigt Push-Erinnerungen |
+| `api/` | Vercel-Funktionen für Push-Erinnerungen (QStash plant, Web Push sendet) |
 | `icons/` | App-Icons |
-| `assets/` | Avatare (mit ElevenLabs erzeugt): je Tier 3 Farben × 3 Posen (ruhig, freudig, schlafend) |
+| `assets/` | Mit ElevenLabs erzeugt: Avatare (4 Tiere × 3 Farben × 5 Posen: ruhig, blinzeln, winken, freudig, schlafend) und `bg/` mit dem Ufer zu vier Tageszeiten |
 | `KONZEPT.md` | Gestaltungsregeln, Werkzeuge und Quellen |
 
 ## Online stellen (Vercel, kostenlos)
@@ -25,6 +26,17 @@ Ein Routinen-Begleiter im Schnabeltier-Stil: Ei ausbrüten, Tier wählen und ben
 2. „Add New…“, dann „Project“, das Repo `plitsch` importieren.
 3. Framework: „Other“, keine Build-Einstellungen nötig, „Deploy“.
 4. Jeder Push auf `main` geht automatisch live.
+
+## Push-Erinnerungen einrichten (einmalig)
+
+Erinnerungen laufen über zwei kostenlose Dienste: **Upstash QStash** plant sie zur richtigen Uhrzeit, die Funktion `api/send` schickt sie als Web-Push aufs Handy. Es gibt keine Datenbank: Das Abo des Handys reist in der geplanten Nachricht mit.
+
+1. In Vercel im Projekt `plitsch` auf **Storage** (oder **Integrations / Marketplace**), **Upstash** wählen, dann **QStash** anlegen und mit dem Projekt verbinden. Das setzt `QSTASH_TOKEN`, `QSTASH_URL`, `QSTASH_CURRENT_SIGNING_KEY` und `QSTASH_NEXT_SIGNING_KEY`.
+2. Unter **Settings → Environment Variables** die drei Werte aus der Schlüssel-Datei eintragen: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (`mailto:` plus deine Mail). Den privaten Schlüssel nie ins Repo legen.
+3. **Deployments → Redeploy**, damit die Werte greifen.
+4. Auf dem iPhone Plitsch vom Home-Bildschirm öffnen, **Routinen → Erinnerungen an**, Mitteilungen erlauben, **Test in 10 Sek.** tippen.
+
+Was erinnert wird: morgens (Startrampe), mittags (Check-in), abends (Runterfahren), wenn die Schublade wieder aufgeht und wenn Fokus oder Handy-Timer vorbei sind. Alles einzeln abschaltbar.
 
 ## Auf dem iPhone installieren
 
@@ -45,6 +57,5 @@ Hinweis: Ein Kurzbefehl mit „URL öffnen“ öffnet Safari, nicht die Home-Bil
 
 ## Nächste Schritte
 
-- Push-Erinnerungen zu den Routinen-Zeiten (braucht eine kleine zeitgesteuerte Server-Funktion)
 - Kurzbefehle-Anbindung auf dem echten iPhone testen
-- Schublade und Fokus-Ende als Push-Nachricht melden
+- Mehr Posen (z. B. lesen, schwimmen) für noch lebendigere Szenen
